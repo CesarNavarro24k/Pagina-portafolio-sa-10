@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagina compartir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navegación -->
+  <header class="nav">
+    <a href="#inicio" class="nav__logo">&lt;dev /&gt;</a>
+    <button class="nav__toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+    <nav class="nav__links" id="navLinks">
+      <a href="#inicio">Inicio</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <p class="hero__tag">Hola, soy</p>
+    <h1 class="hero__title">Tu Nombre</h1>
+    <h2 class="hero__subtitle">Desarrollo <span id="typed" class="typed"></span><span class="cursor">|</span></h2>
+    <p class="hero__text">
+      Creo proyectos con Python: bots para Discord, aplicaciones web con Flask
+      y páginas con HTML y CSS.
+    </p>
+    <div class="hero__buttons">
+      <a href="#proyectos" class="btn btn--primary">Ver proyectos</a>
+      <a href="#contacto" class="btn btn--ghost">Contactar</a>
+    </div>
+
+    <div class="code-card">
+      <div class="code-card__bar"><span></span><span></span><span></span></div>
+<pre><code><span class="k">def</span> <span class="f">presentacion</span>():
+    lenguaje = <span class="s">"Python"</span>
+    proyectos = [<span class="s">"Discord Bot"</span>, <span class="s">"Flask"</span>, <span class="s">"HTML/CSS"</span>]
+    <span class="k">return</span> <span class="s">f"Programo en {lenguaje}"</span></code></pre>
+    </div>
+  </section>
+
+  <!-- Sobre mí -->
+  <section class="section" id="sobre-mi">
+    <h2 class="section__title"><span>01.</span> Sobre mí</h2>
+    <div class="about">
+      <p>
+        Me gusta resolver problemas con código. Empecé aprendiendo Python con
+        ejercicios sencillos y poco a poco pasé a construir proyectos reales:
+        bots que responden comandos en Discord, sitios web con Flask y páginas
+        diseñadas con HTML y CSS.
+      </p>
+      <div class="stats">
+        <div class="stat"><strong class="counter" data-target="3">0</strong><span>Proyectos</span></div>
+        <div class="stat"><strong class="counter" data-target="4">0</strong><span>Tecnologías</span></div>
+        <div class="stat"><strong class="counter" data-target="100">0</strong><span>Horas de código</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyectos -->
+  <section class="section" id="proyectos">
+    <h2 class="section__title"><span>02.</span> Proyectos</h2>
+
+    <div class="filters">
+      <button class="filter active" data-filter="todos">Todos</button>
+      <button class="filter" data-filter="discord">Discord</button>
+      <button class="filter" data-filter="flask">Flask</button>
+      <button class="filter" data-filter="web">HTML / CSS</button>
+    </div>
+
+    <div class="projects" id="projectsGrid">
+      <!-- Las tarjetas se generan desde script.js -->
+    </div>
+  </section>
+
+  <!-- Habilidades -->
+  <section class="section" id="habilidades">
+    <h2 class="section__title"><span>03.</span> Habilidades</h2>
+    <div class="skills">
+      <div class="skill">
+        <div class="skill__head"><span>Python</span><span>85%</span></div>
+        <div class="skill__bar"><div class="skill__fill" data-width="85"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill__head"><span>Flask</span><span>70%</span></div>
+        <div class="skill__bar"><div class="skill__fill" data-width="70"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill__head"><span>discord.py</span><span>75%</span></div>
+        <div class="skill__bar"><div class="skill__fill" data-width="75"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill__head"><span>HTML y CSS</span><span>80%</span></div>
+        <div class="skill__bar"><div class="skill__fill" data-width="80"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="section" id="contacto">
+    <h2 class="section__title"><span>04.</span> Contacto</h2>
+    <form class="contact" id="contactForm">
+      <input type="text" id="nombre" placeholder="Tu nombre" required>
+      <input type="email" id="correo" placeholder="Tu correo" required>
+      <textarea id="mensaje" rows="5" placeholder="Escribe tu mensaje" required></textarea>
+      <button type="submit" class="btn btn--primary">Enviar mensaje</button>
+      <p class="contact__msg" id="formMsg"></p>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <p>Hecho con HTML, CSS y JavaScript · <span id="year"></span></p>
+  </footer>
+
+  <!-- Ventana de detalle del proyecto -->
+  <div class="modal" id="modal">
+    <div class="modal__box">
+      <button class="modal__close" id="modalClose" aria-label="Cerrar">✕</button>
+      <span class="modal__icon" id="modalIcon"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <h4>¿Qué hace?</h4>
+      <ul id="modalFeatures"></ul>
+      <pre class="modal__code"><code id="modalCode"></code></pre>
+      <div class="tags" id="modalTags"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
